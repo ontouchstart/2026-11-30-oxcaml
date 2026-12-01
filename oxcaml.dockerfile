@@ -1,6 +1,12 @@
 FROM nixos/nix:latest
+RUN echo 'experimental-features = nix-command flakes' >> /etc/nix/nix.conf
+ENV TZ=America/New_York
+ENV LANG=C.UTF-8
+ENV LC_ALL=C.UTF-8
+
+RUN nix profile add github:NixOS/nixpkgs/master#gnumake github:NixOS/nixpkgs/master#vim 
 COPY ./oxcaml /oxcaml
 WORKDIR /oxcaml
-RUN nix --extra-experimental-features nix-command --extra-experimental-features flakes develop --configure
-RUN nix --extra-experimental-features nix-command --extra-experimental-features flakes develop --install
-CMD nix --extra-experimental-features nix-command --extra-experimental-features flakes develop
+RUN nix develop --configure
+RUN nix develop --install
+CMD nix develop
